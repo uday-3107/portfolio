@@ -222,71 +222,102 @@
           <p>Systems I designed and built, from agent workflows to computer vision.</p>
         </div>
         <div class="body">
-          <div class="reveal zoom pcard"><span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
-                <path
-                  d="M300,60C430,50 560,150 540,300C520,450 420,560 290,545C150,530 50,430 70,290C90,150 190,70 300,60Z" />
-              </svg><b>01</b></span>
-            <h3>LoanShield: five agents, one workflow</h3>
-            <p>A multi-agent lending risk platform. Each agent has one job, and a person steps in when the case needs
-              judgment.</p>
-            <div class="pipe pre" id="pipe" data-stagger>
-              <div class="step"><b>1 · Orchestrator</b><span>Routes the application</span></div>
-              <div class="step"><b>2 · Gatekeeper</b><span>Checks it is complete</span></div>
-              <div class="step"><b>3 · Financial</b><span>Scores the applicant</span></div>
-              <div class="step"><b>4 · Fraud</b><span>Looks for red flags</span></div>
-              <div class="step"><b>5 · Explanations</b><span>Writes the decision letter</span></div>
-              <div class="step h"><b>Human review</b><span>Scores of 40–69 and incomplete applications are sent to a
-                  person. Rejections get an ECOA-compliant adverse action letter.</span></div>
+          <div class="reveal zoom pcard" tabindex="0" role="button" aria-expanded="false"
+            aria-label="Play LoanShield demo" data-video-id="SG8PltLrX8M" data-video-si="QsH7U6KnhDBFurcP"
+            data-video-title="LoanShield demo video">
+            <div class="pcard-inner">
+              <span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
+                  <path
+                    d="M300,60C430,50 560,150 540,300C520,450 420,560 290,545C150,530 50,430 70,290C90,150 190,70 300,60Z" />
+                </svg><b>01</b></span>
+              <span class="demo-badge" aria-hidden="true">▶ Watch demo</span>
+              <h3>LoanShield: five agents, one workflow</h3>
+              <p>A multi-agent lending risk platform. Each agent has one job, and a person steps in when the case needs
+                judgment.</p>
+              <div class="pipe pre" id="pipe" data-stagger>
+                <div class="step"><b>1 · Orchestrator</b><span>Routes the application</span></div>
+                <div class="step"><b>2 · Gatekeeper</b><span>Checks it is complete</span></div>
+                <div class="step"><b>3 · Financial</b><span>Scores the applicant</span></div>
+                <div class="step"><b>4 · Fraud</b><span>Looks for red flags</span></div>
+                <div class="step"><b>5 · Explanations</b><span>Writes the decision letter</span></div>
+                <div class="step h"><b>Human review</b><span>Scores of 40–69 and incomplete applications are sent to a
+                    person. Rejections get an ECOA-compliant adverse action letter.</span></div>
+              </div>
+              <div class="sim-ctl" role="group" aria-label="Try the routing rules"><span class="kicker">Try it</span>
+                <button type="button" data-s="strong" aria-pressed="false">Complete · strong score</button>
+                <button type="button" data-s="marginal" aria-pressed="false">Complete · score 55</button>
+                <button type="button" data-s="incomplete" aria-pressed="false">Incomplete application</button>
+              </div>
+              <p class="sim-out" id="simout" aria-live="polite">Pick a case to see how the agents route it. This is a
+                simplified illustration of the rules above.</p>
+              <p>Steps stream live to the browser over SSE, which leaves an auditable trail. A 54-scenario suite covers
+                approval, rejection and fraud paths.</p>
+              <p class="stack"><b>Stack</b>Google ADK · LangGraph · MCP</p>
+              <a class="plink" href="https://github.com/uday-3107/LoanShield" target="_blank" rel="noopener">View on
+                GitHub →</a>
             </div>
-            <div class="sim-ctl" role="group" aria-label="Try the routing rules"><span class="kicker">Try it</span>
-              <button type="button" data-s="strong" aria-pressed="false">Complete · strong score</button>
-              <button type="button" data-s="marginal" aria-pressed="false">Complete · score 55</button>
-              <button type="button" data-s="incomplete" aria-pressed="false">Incomplete application</button>
+            <div class="demo-stage" hidden>
+              <button type="button" class="demo-close" aria-label="Close LoanShield demo">✕</button>
+              <div class="demo-frame"></div>
             </div>
-            <p class="sim-out" id="simout" aria-live="polite">Pick a case to see how the agents route it. This is a
-              simplified illustration of the rules above.</p>
-            <p>Steps stream live to the browser over SSE, which leaves an auditable trail. A 54-scenario suite covers
-              approval, rejection and fraud paths.</p>
-            <p class="stack"><b>Stack</b>Google ADK · LangGraph · MCP</p>
-            <a class="plink" href="https://github.com/uday-3107/LoanShield" target="_blank" rel="noopener">View on
-              GitHub →</a>
           </div>
-          <div class="reveal zoom pcard"><span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
-                <path
-                  d="M300,60C430,50 560,150 540,300C520,450 420,560 290,545C150,530 50,430 70,290C90,150 190,70 300,60Z" />
-              </svg><b>02</b></span>
-            <h3>Speak Local, Understand Global</h3>
-            <p>An offline multilingual lecture translator. Speech goes in, translated captions come out in real time,
-              with no internet required.</p>
-            <ul>
-              <li>Whisper speech recognition feeding IndicTrans2 and NLLB-200, streamed over WebSockets.</li>
-              <li>Compared seven language classifiers before choosing the model.</li>
-              <li>Added a local Ollama/Mistral assistant and 100+ pytest tests.</li>
-            </ul>
-            <div class="spec">
-              <div class="r"><span>caption delay, before → after</span><i></i><b>5s → 2s</b></div>
-              <div class="r"><span>F1 · Transformer (best classical: 0.659)</span><i></i><b class="count"
-                  data-to="0.936" data-dec="3">0.936</b></div>
+          <div class="reveal zoom pcard" tabindex="0" role="button" aria-expanded="false"
+            aria-label="Play Speak Local, Understand Global demo" data-video-id="N4gluyy77dI"
+            data-video-si="br6R1toF0ThrDvnr" data-video-title="Speak Local, Understand Global demo video">
+            <div class="pcard-inner">
+              <span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
+                  <path
+                    d="M300,60C430,50 560,150 540,300C520,450 420,560 290,545C150,530 50,430 70,290C90,150 190,70 300,60Z" />
+                </svg><b>02</b></span>
+              <span class="demo-badge" aria-hidden="true">▶ Watch demo</span>
+              <h3>Speak Local, Understand Global</h3>
+              <p>An offline multilingual lecture translator. Speech goes in, translated captions come out in real time,
+                with no internet required.</p>
+              <ul>
+                <li>Whisper speech recognition feeding IndicTrans2 and NLLB-200, streamed over WebSockets.</li>
+                <li>Compared seven language classifiers before choosing the model.</li>
+                <li>Added a local Ollama/Mistral assistant and 100+ pytest tests.</li>
+              </ul>
+              <div class="spec">
+                <div class="r"><span>caption delay, before → after</span><i></i><b>5s → 2s</b></div>
+                <div class="r"><span>F1 · Transformer (best classical: 0.659)</span><i></i><b class="count"
+                    data-to="0.936" data-dec="3">0.936</b></div>
+              </div>
+              <p class="stack"><b>Stack</b>Whisper · IndicTrans2 · NLLB-200 · FastAPI · PostgreSQL</p>
+              <a class="plink" href="https://github.com/uday-3107/speak-local-understand-global" target="_blank"
+                rel="noopener">View on GitHub →</a>
             </div>
-            <p class="stack"><b>Stack</b>Whisper · IndicTrans2 · NLLB-200 · FastAPI · PostgreSQL</p>
-            <a class="plink" href="https://github.com/uday-3107/speak-local-understand-global" target="_blank"
-              rel="noopener">View on GitHub →</a>
+            <div class="demo-stage" hidden>
+              <button type="button" class="demo-close" aria-label="Close Speak Local, Understand Global demo">✕</button>
+              <div class="demo-frame"></div>
+            </div>
           </div>
-          <div class="reveal zoom pcard"><span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
-                <path
-                  d="M300,60C430,50 560,150 540,300C520,450 420,560 290,545C150,530 50,430 70,290C90,150 190,70 300,60Z" />
-              </svg><b>03</b></span>
-            <h3>Waste segregation system</h3>
-            <p>Sorts waste into 7 categories from a photo. Chosen after benchmarking 4 classical and 3 deep learning
-              models, with Grad-CAM heatmaps showing what the model looked at. If the LLM is unavailable, rules provide
-              the guidance.</p>
-            <div class="spec">
-              <div class="r"><span>test accuracy · YOLOv8n-cls</span><i></i><b class="count" data-to="92.9" data-dec="1"
-                  data-suf="%">92.9%</b></div>
+          <div class="reveal zoom pcard" tabindex="0" role="button" aria-expanded="false"
+            aria-label="Play Waste segregation system demo" data-video-id="GWuDpngOtF0"
+            data-video-si="kg4I6FGGyUV83tnO" data-video-title="Waste segregation system demo video">
+            <div class="pcard-inner">
+              <span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
+                  <path
+                    d="M300,60C430,50 560,150 540,300C520,450 420,560 290,545C150,530 50,430 70,290C90,150 190,70 300,60Z" />
+                </svg><b>03</b></span>
+              <span class="demo-badge" aria-hidden="true">▶ Watch demo</span>
+              <h3>Waste segregation system</h3>
+              <p>Sorts waste into 7 categories from a photo. Chosen after benchmarking 4 classical and 3 deep learning
+                models, with Grad-CAM heatmaps showing what the model looked at. If the LLM is unavailable, rules
+                provide
+                the guidance.</p>
+              <div class="spec">
+                <div class="r"><span>test accuracy · YOLOv8n-cls</span><i></i><b class="count" data-to="92.9"
+                    data-dec="1" data-suf="%">92.9%</b></div>
+              </div>
+              <p class="stack"><b>Stack</b>YOLOv8 · Grad-CAM · SQLite</p>
+              <a class="plink" href="https://github.com/uday-3107/waste-segregation-app" target="_blank"
+                rel="noopener">View on GitHub →</a>
             </div>
-            <p class="stack"><b>Stack</b>YOLOv8 · Grad-CAM · SQLite</p>
-            <a class="plink" href="https://github.com/uday-3107/waste-segregation-app" target="_blank"
-              rel="noopener">View on GitHub →</a>
+            <div class="demo-stage" hidden>
+              <button type="button" class="demo-close" aria-label="Close Waste segregation system demo">✕</button>
+              <div class="demo-frame"></div>
+            </div>
           </div>
           <div class="reveal zoom pcard"><span class="blob" aria-hidden="true"><svg viewBox="0 0 600 600">
                 <path

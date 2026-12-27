@@ -183,6 +183,28 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid rgba(232,210,181,
 .blob b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.7rem;color:var(--burg);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .35s;padding:1rem 0 0 0}
 .pcard:hover .blob{transform:rotate(18deg) scale(1.2);color:var(--burg)}
 .pcard:hover .blob b{transform:rotate(-18deg);color:var(--cream)}
+
+/* interactive demo cards */
+.pcard[data-video-id]{cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.pcard[data-video-id]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.demo-badge{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .6rem;margin-bottom:.65rem;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);transition:background .25s,color .25s}
+.pcard[data-video-id]:hover .demo-badge{background:var(--ink);color:var(--cream)}
+.pcard.is-tilting{transform:perspective(900px) rotateX(9deg) rotateY(-10deg) scale(.985);transition:transform .38s ease}
+.pcard.is-playing{cursor:pointer;background:var(--bg);box-shadow:none;transform:none;padding:1rem}
+.pcard.is-playing:hover{transform:none;background:var(--bg);box-shadow:none}
+.pcard.is-playing .pcard-inner{display:none}
+.demo-stage{position:relative;width:100%;border-radius:inherit}
+.demo-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:inherit}
+.demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit}
+.demo-close{position:absolute;top:.55rem;right:.55rem;z-index:2;width:2rem;height:2rem;display:grid;place-items:center;font-family:var(--mono);font-size:.95rem;line-height:1;background:var(--burg);color:var(--cream);border:2px solid var(--cream);cursor:pointer;transition:background .2s,color .2s}
+.demo-close:hover,.demo-close:focus-visible{background:var(--sage);color:var(--burg);border-color:var(--burg)}
+@media(max-width:860px){
+  .pcard.is-playing{padding:0}
+  .demo-close{top:.45rem;right:.45rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .pcard.is-tilting{transform:none;transition:none}
+}
 /* heading underline draws in */
 .rail h2::after{content:"";display:block;width:3rem;height:4px;background:var(--ink);margin-top:.9rem;transition:width .9s cubic-bezier(.2,.8,.2,1) .3s}
 .chap.pre .rail h2::after{width:0}
