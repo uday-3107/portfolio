@@ -145,9 +145,13 @@
     try { navigator.clipboard.writeText(m.textContent).then(done, sel) } catch (e) { sel() }
   });
 
-  /* project demo cards (3D card flip with LinkedIn embeds) */
+  /* project demo cards (3D card flip on desktop, flat swap on mobile/reduced-motion) */
   var demoCards = Array.prototype.slice.call(document.querySelectorAll('.pcard[data-embed-src]'));
   var activeCard = null;
+
+  function isFlatMode() {
+    return reduce || matchMedia('(max-width:860px)').matches;
+  }
 
   function clearCloseTimer(card) {
     if (card && card.__closeTimer) {
@@ -172,7 +176,7 @@
       }
       if (stage) stage.hidden = true;
     };
-    if (reduce) cleanup();
+    if (isFlatMode()) cleanup();
     else card.__closeTimer = setTimeout(cleanup, 600);
     if (restoreFocus) card.focus();
   }
@@ -188,13 +192,10 @@
     var frame = card.querySelector('.demo-frame');
     var src = card.getAttribute('data-embed-src');
     if (!stage || !frame || !src) return;
-    var w = card.getAttribute('data-embed-width') || '504';
-    var h = card.getAttribute('data-embed-height') || '399';
-    frame.style.setProperty('--embed-h', h + 'px');
+    var h = parseInt(card.getAttribute('data-embed-height'), 10);
+    frame.style.setProperty('--embed-h', (h && h >= 360 ? h : 400) + 'px');
     var iframe = document.createElement('iframe');
     iframe.src = src;
-    iframe.width = w;
-    iframe.height = h;
     iframe.setAttribute('frameborder', '0');
     iframe.setAttribute('allowfullscreen', '');
     iframe.title = card.getAttribute('data-embed-title') || 'Embedded post';
@@ -203,9 +204,13 @@
     stage.hidden = false;
     activeCard = card;
     card.setAttribute('aria-expanded', 'true');
-    requestAnimationFrame(function () {
+    if (isFlatMode()) {
       card.classList.add('is-playing');
-    });
+    } else {
+      requestAnimationFrame(function () {
+        card.classList.add('is-playing');
+      });
+    }
   }
 
   demoCards.forEach(function (card) {

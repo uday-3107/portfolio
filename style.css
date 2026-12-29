@@ -193,16 +193,18 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid rgba(232,210,181,
 .pcard[data-embed-src]:hover .demo-badge{background:var(--ink);color:var(--cream)}
 .pcard[data-embed-src].is-playing,.pcard[data-embed-src].is-playing:hover{transform:perspective(1200px) rotateY(180deg);background:var(--bg);box-shadow:none}
 .demo-stage{position:absolute;inset:0;padding:1rem;background:var(--bg);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);border-radius:inherit}
-.demo-frame{position:relative;width:100%;height:100%;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:inherit}
-.demo-frame iframe{display:block;width:100%;height:100%;min-height:var(--embed-h,399px);border:0;border-radius:inherit}
+.demo-frame{position:relative;width:100%;height:100%;min-height:var(--embed-h,400px);background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:inherit}
+.demo-frame iframe{display:block;width:100%;height:100%;min-height:var(--embed-h,400px);border:0;border-radius:inherit}
 .demo-close{position:absolute;top:.55rem;right:.55rem;z-index:2;width:2rem;height:2rem;display:grid;place-items:center;font-family:var(--mono);font-size:.95rem;line-height:1;background:var(--burg);color:var(--cream);border:2px solid var(--cream);cursor:pointer;transition:background .2s,color .2s}
 .demo-close:hover,.demo-close:focus-visible{background:var(--sage);color:var(--burg);border-color:var(--burg)}
-@media(max-width:860px){
-  .demo-stage{padding:0}
+@media(max-width:860px),(prefers-reduced-motion:reduce){
+  .pcard[data-embed-src]{transform-style:flat;transition:opacity .75s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s}
+  .pcard[data-embed-src].is-playing,.pcard[data-embed-src].is-playing:hover{transform:none}
+  .pcard-inner{backface-visibility:visible;-webkit-backface-visibility:visible;transform:none}
+  .pcard[data-embed-src].is-playing .pcard-inner{display:none}
+  .demo-stage{position:relative;inset:auto;padding:0;backface-visibility:visible;-webkit-backface-visibility:visible;transform:none}
+  .demo-frame{height:var(--embed-h,400px);max-height:80vh}
   .demo-close{top:.45rem;right:.45rem}
-}
-@media(prefers-reduced-motion:reduce){
-  .pcard[data-embed-src]{transition:none}
 }
 /* heading underline draws in */
 .rail h2::after{content:"";display:block;width:3rem;height:4px;background:var(--ink);margin-top:.9rem;transition:width .9s cubic-bezier(.2,.8,.2,1) .3s}
