@@ -145,69 +145,67 @@
     try { navigator.clipboard.writeText(m.textContent).then(done, sel) } catch (e) { sel() }
   });
 
-  /* project demo cards (YouTube embeds) */
-  var demoCards = Array.prototype.slice.call(document.querySelectorAll('.pcard[data-video-id]'));
-  var activeCard = null, tiltTimer = null, finePointer = matchMedia('(pointer:fine)').matches;
+  /* project demo cards (3D card flip with LinkedIn embeds) */
+  var demoCards = Array.prototype.slice.call(document.querySelectorAll('.pcard[data-embed-src]'));
+  var activeCard = null;
 
-  function buildEmbedUrl(card) {
-    var id = card.getAttribute('data-video-id');
-    var si = card.getAttribute('data-video-si');
-    return 'https://www.youtube.com/embed/' + encodeURIComponent(id) + (si ? '?si=' + encodeURIComponent(si) + '&autoplay=1' : '?autoplay=1');
+  function clearCloseTimer(card) {
+    if (card && card.__closeTimer) {
+      clearTimeout(card.__closeTimer);
+      card.__closeTimer = null;
+    }
   }
 
   function closeDemo(card, restoreFocus) {
     if (!card) return;
-    if (tiltTimer) { clearTimeout(tiltTimer); tiltTimer = null; }
-    var stage = card.querySelector('.demo-stage');
-    var frame = card.querySelector('.demo-frame');
-    if (frame) frame.innerHTML = '';
-    if (stage) stage.hidden = true;
-    card.classList.remove('is-tilting', 'is-playing');
-    card.style.transform = '';
+    clearCloseTimer(card);
+    card.classList.remove('is-playing');
     card.setAttribute('aria-expanded', 'false');
     if (activeCard === card) activeCard = null;
-    if (restoreFocus) card.focus();
-  }
-
-  function showVideo(card) {
     var stage = card.querySelector('.demo-stage');
     var frame = card.querySelector('.demo-frame');
-    if (!stage || !frame) return;
-    var iframe = document.createElement('iframe');
-    iframe.width = '560';
-    iframe.height = '315';
-    iframe.src = buildEmbedUrl(card);
-    iframe.title = card.getAttribute('data-video-title') || 'YouTube video player';
-    iframe.setAttribute('frameborder', '0');
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
-    frame.innerHTML = '';
-    frame.appendChild(iframe);
-    stage.hidden = false;
-    card.classList.remove('is-tilting');
-    card.classList.add('is-playing');
-    card.style.transform = '';
-    card.setAttribute('aria-expanded', 'true');
+    var cleanup = function () {
+      if (card.classList.contains('is-playing')) return;
+      if (frame) {
+        frame.innerHTML = '';
+        frame.style.removeProperty('--embed-h');
+      }
+      if (stage) stage.hidden = true;
+    };
+    if (reduce) cleanup();
+    else card.__closeTimer = setTimeout(cleanup, 600);
+    if (restoreFocus) card.focus();
   }
 
   function openDemo(card) {
     if (activeCard && activeCard !== card) closeDemo(activeCard, false);
-    if (activeCard === card && card.classList.contains('is-playing')) {
+    if (card.classList.contains('is-playing')) {
       closeDemo(card, true);
       return;
     }
+    clearCloseTimer(card);
+    var stage = card.querySelector('.demo-stage');
+    var frame = card.querySelector('.demo-frame');
+    var src = card.getAttribute('data-embed-src');
+    if (!stage || !frame || !src) return;
+    var w = card.getAttribute('data-embed-width') || '504';
+    var h = card.getAttribute('data-embed-height') || '399';
+    frame.style.setProperty('--embed-h', h + 'px');
+    var iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.width = w;
+    iframe.height = h;
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.title = card.getAttribute('data-embed-title') || 'Embedded post';
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+    stage.hidden = false;
     activeCard = card;
-    card.style.transform = '';
-    if (reduce) {
-      showVideo(card);
-      return;
-    }
-    card.classList.add('is-tilting');
-    tiltTimer = setTimeout(function () {
-      tiltTimer = null;
-      if (activeCard === card) showVideo(card);
-    }, 380);
+    card.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () {
+      card.classList.add('is-playing');
+    });
   }
 
   demoCards.forEach(function (card) {
@@ -225,7 +223,7 @@
         if (!e.target.closest('.demo-frame')) closeDemo(card, false);
         return;
       }
-      if (!card.classList.contains('is-tilting')) openDemo(card);
+      openDemo(card);
     });
 
     card.addEventListener('keydown', function (e) {
@@ -233,26 +231,9 @@
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (card.classList.contains('is-playing')) closeDemo(card, true);
-        else if (!card.classList.contains('is-tilting')) openDemo(card);
+        else openDemo(card);
       }
     });
-
-    if (finePointer && !reduce) {
-      card.addEventListener('mousemove', function (e) {
-        if (card.classList.contains('is-playing') || card.classList.contains('is-tilting')) return;
-        var r = card.getBoundingClientRect();
-        var nx = (e.clientX - r.left) / r.width - 0.5;
-        var ny = (e.clientY - r.top) / r.height - 0.5;
-        var rx = (-ny * 7).toFixed(2);
-        var ry = (nx * 7).toFixed(2);
-        card.style.transform = 'perspective(900px) translateY(-8px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-      });
-      card.addEventListener('mouseleave', function () {
-        if (!card.classList.contains('is-playing') && !card.classList.contains('is-tilting')) {
-          card.style.transform = '';
-        }
-      });
-    }
   });
 
   document.addEventListener('keydown', function (e) {
